@@ -1,0 +1,22 @@
+# Bugs
+
+Bugs found while building, not yet fixed.
+
+- find-quickjs-fatal-without-installed-quickjs (cmake/FindQuickJS.cmake:132, find_quickjs()): without an
+  installed quickjs the macro prints the default paths as if they existed ("QuickJS header:
+  /usr/include/quickjs/quickjs.h") and then runs pkg_search_module(QUICKJS REQUIRED quickjs), which
+  stops the configure with "None of the required 'quickjs' found". qjs-imgui has no BuildQuickJS.cmake
+  and an older FindQuickJS.cmake than the other projects (no BUILD_QUICKJS), so a first configure
+  without an installed quickjs cannot succeed. Found 2026-11-15 on a fresh Termux. Fix: adopt the
+  canonical FindQuickJS.cmake and BuildQuickJS.cmake (cmake-sync.sh apply qjs-imgui ...).
+
+    cmake -S . -B build/x   # no quickjs installed
+
+- module-search-path-has-triple-dir (cmake/FindQuickJS.cmake, module search path): on Termux the
+  list begins with lib/aarch64-linux-android/aarch64-unknown-linux-android30/quickjs, the compiler's
+  -dumpmachine (with the API level) used as a directory name. The installed layout has no such
+  directory. Found 2026-11-15; same vintage of the file as in qjs-opencv.
+- findopengl-cmp0072-not-set (CMakeLists.txt, find_package(OpenGL)): CMake 4.5 warns "Policy CMP0072
+  is not set: FindOpenGL prefers GLVND by default when available" and on Termux, where both libGL
+  and the GLVND libraries (libOpenGL, libGLX) exist, silently picks the legacy libGL. Set
+  OpenGL_GL_PREFERENCE (LEGACY or GLVND) on purpose. Found 2026-11-15 on Termux.
