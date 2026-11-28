@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include <quickjs.h>
+#include <quickjs-compat.h>
 #include <string>
 #include <cstring>
 #include <exception>

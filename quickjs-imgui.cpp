@@ -3012,7 +3012,7 @@ extern "C" {
 int
 js_imgui_init(JSContext* ctx, JSModuleDef* m) {
 
-  JS_NewClassID(&js_imgui_io_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &js_imgui_io_class_id);
   JS_NewClass(JS_GetRuntime(ctx), js_imgui_io_class_id, &js_imgui_io_class);
 
   imgui_io_ctor = JS_NewCFunction2(ctx, js_imgui_io_constructor, "ImGuiIO", 1, JS_CFUNC_constructor, 0);
@@ -3021,7 +3021,7 @@ js_imgui_init(JSContext* ctx, JSModuleDef* m) {
   JS_SetPropertyFunctionList(ctx, imgui_io_proto, js_imgui_io_funcs, countof(js_imgui_io_funcs));
   JS_SetClassProto(ctx, js_imgui_io_class_id, imgui_io_proto);
 
-  JS_NewClassID(&js_imgui_style_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &js_imgui_style_class_id);
   JS_NewClass(JS_GetRuntime(ctx), js_imgui_style_class_id, &js_imgui_style_class);
 
   imgui_style_ctor = JS_NewCFunction2(ctx, js_imgui_style_constructor, "ImGuiStyle", 1, JS_CFUNC_constructor, 0);
@@ -3030,7 +3030,7 @@ js_imgui_init(JSContext* ctx, JSModuleDef* m) {
   JS_SetPropertyFunctionList(ctx, imgui_style_proto, js_imgui_style_funcs, countof(js_imgui_style_funcs));
   JS_SetClassProto(ctx, js_imgui_style_class_id, imgui_style_proto);
 
-  JS_NewClassID(&js_imgui_inputtextcallbackdata_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &js_imgui_inputtextcallbackdata_class_id);
   JS_NewClass(JS_GetRuntime(ctx), js_imgui_inputtextcallbackdata_class_id, &js_imgui_inputtextcallbackdata_class);
 
   imgui_inputtextcallbackdata_ctor = JS_NewCFunction2(ctx, js_imgui_inputtextcallbackdata_constructor, "ImGuiPayload", 1, JS_CFUNC_constructor, 0);
@@ -3039,7 +3039,7 @@ js_imgui_init(JSContext* ctx, JSModuleDef* m) {
   JS_SetPropertyFunctionList(ctx, imgui_inputtextcallbackdata_proto, js_imgui_inputtextcallbackdata_funcs, countof(js_imgui_inputtextcallbackdata_funcs));
   JS_SetClassProto(ctx, js_imgui_inputtextcallbackdata_class_id, imgui_inputtextcallbackdata_proto);
 
-  JS_NewClassID(&js_imgui_payload_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &js_imgui_payload_class_id);
   JS_NewClass(JS_GetRuntime(ctx), js_imgui_payload_class_id, &js_imgui_payload_class);
 
   imgui_payload_ctor = JS_NewCFunction2(ctx, js_imgui_payload_constructor, "ImGuiPayload", 1, JS_CFUNC_constructor, 0);
@@ -3048,7 +3048,7 @@ js_imgui_init(JSContext* ctx, JSModuleDef* m) {
   JS_SetPropertyFunctionList(ctx, imgui_payload_proto, js_imgui_payload_funcs, countof(js_imgui_payload_funcs));
   JS_SetClassProto(ctx, js_imgui_payload_class_id, imgui_payload_proto);
 
-  JS_NewClassID(&js_imfont_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &js_imfont_class_id);
   JS_NewClass(JS_GetRuntime(ctx), js_imfont_class_id, &js_imfont_class);
 
   imfont_ctor = JS_NewCFunction2(ctx, js_imfont_constructor, "ImFont", 1, JS_CFUNC_constructor, 0);
@@ -3057,7 +3057,7 @@ js_imgui_init(JSContext* ctx, JSModuleDef* m) {
   JS_SetPropertyFunctionList(ctx, imfont_proto, js_imfont_funcs, countof(js_imfont_funcs));
   JS_SetClassProto(ctx, js_imfont_class_id, imfont_proto);
 
-  JS_NewClassID(&js_imfontatlas_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &js_imfontatlas_class_id);
   JS_NewClass(JS_GetRuntime(ctx), js_imfontatlas_class_id, &js_imfontatlas_class);
 
   imfontatlas_ctor = JS_NewCFunction2(ctx, js_imfontatlas_constructor, "ImFontAtlas", 1, JS_CFUNC_constructor, 0);
@@ -3066,7 +3066,7 @@ js_imgui_init(JSContext* ctx, JSModuleDef* m) {
   JS_SetPropertyFunctionList(ctx, imfontatlas_proto, js_imfontatlas_funcs, countof(js_imfontatlas_funcs));
   JS_SetClassProto(ctx, js_imfontatlas_class_id, imfontatlas_proto);
 
-  JS_NewClassID(&js_imdrawdata_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &js_imdrawdata_class_id);
   JS_NewClass(JS_GetRuntime(ctx), js_imdrawdata_class_id, &js_imdrawdata_class);
 
   imdrawdata_ctor = JS_NewCFunction2(ctx, js_imdrawdata_constructor, "ImDrawData", 1, JS_CFUNC_constructor, 0);
@@ -3075,7 +3075,7 @@ js_imgui_init(JSContext* ctx, JSModuleDef* m) {
   JS_SetPropertyFunctionList(ctx, imdrawdata_proto, js_imdrawdata_funcs, countof(js_imdrawdata_funcs));
   JS_SetClassProto(ctx, js_imdrawdata_class_id, imdrawdata_proto);
 
-  /*JS_NewClassID(&js_imgui_pointer_class_id);
+  /*JS_NewClassID(JS_GetRuntime(ctx), &js_imgui_pointer_class_id);
   JS_NewClass(JS_GetRuntime(ctx), js_imgui_pointer_class_id, &js_imgui_pointer_class);
 
   imgui_pointer_proto = JS_NewObject(ctx);
@@ -3083,7 +3083,7 @@ js_imgui_init(JSContext* ctx, JSModuleDef* m) {
   JS_SetPropertyFunctionList(ctx, imgui_pointer_proto, js_imgui_pointer_funcs, countof(js_imgui_pointer_funcs));
   JS_SetClassProto(ctx, js_imgui_pointer_class_id, imgui_pointer_proto);*/
 
-  JS_NewClassID(&js_imgui_impl_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &js_imgui_impl_class_id);
   JS_NewClass(JS_GetRuntime(ctx), js_imgui_impl_class_id, &js_imgui_impl_class);
 
   if(m) {
