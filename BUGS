@@ -16,7 +16,3 @@ Bugs found while building, not yet fixed.
   list begins with lib/aarch64-linux-android/aarch64-unknown-linux-android30/quickjs, the compiler's
   -dumpmachine (with the API level) used as a directory name. The installed layout has no such
   directory. Found 2026-11-15; same vintage of the file as in qjs-opencv.
-- findopengl-cmp0072-not-set (CMakeLists.txt, find_package(OpenGL)): CMake 4.5 warns "Policy CMP0072
-  is not set: FindOpenGL prefers GLVND by default when available" and on Termux, where both libGL
-  and the GLVND libraries (libOpenGL, libGLX) exist, silently picks the legacy libGL. Set
-  OpenGL_GL_PREFERENCE (LEGACY or GLVND) on purpose. Found 2026-11-15 on Termux.

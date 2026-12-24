@@ -12,13 +12,15 @@
 
 struct imgui;
 
-#include <quickjs-compat.h>
+#include <quickjs.h>
 
 #ifndef QUICKJS_NG
 extern "C" {
-#include <cutils.h>
+#include <cutils.h> /* first, or quickjs-compat.h declares its functions with C++ linkage */
 }
 #endif
+
+#include <quickjs-compat.h>
 
 #if defined(_WIN32) || defined(__MINGW32__)
 #define VISIBLE __declspec(dllexport)

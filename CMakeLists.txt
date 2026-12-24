@@ -69,6 +69,9 @@ configure_quickjs()
 #dump(QUICKJS_INSTALL_PREFIX)
 #dump(QUICKJS_C_MODULE_DIR)
 #find_package(glfw3 3.1 REQUIRED)
+if(POLICY CMP0072)
+  cmake_policy(SET CMP0072 NEW) # prefer GLVND over the legacy libGL
+endif()
 find_package(OpenGL REQUIRED)
 
 set(CMAKE_CXX_STANDARD 11)
@@ -85,7 +88,7 @@ if(USE_GL3W)
   endif(NOT TARGET gl3w_gen)
 endif(USE_GL3W)
 
-set(imgui_LIBRARIES ${GLFW_LIBRARY} ${OPENGL_gl_LIBRARY})
+set(imgui_LIBRARIES ${GLFW_LIBRARY} OpenGL::GL)
 #set(imgui_DEPS gl3w)
 
 set(IMGUI_SOURCES imgui/imgui.cpp imgui/imgui.h imgui/imgui_draw.cpp imgui/imgui_tables.cpp
